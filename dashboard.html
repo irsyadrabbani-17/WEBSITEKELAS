@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | TWELVSCENCE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard-container" role="main" aria-label="Dashboard application">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="logo" role="img" aria-label="TWELVSCENCE Logo">
+        <img src="logo sman 1 jemaja.png" alt="Logo SMAN 1 JEMAJA" class="sidebar-logo" />
+        <span>TWELVSCENCE</span>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="dashboard.html" class="nav-link active" aria-current="page">
+          <i class="bx bx-grid-alt" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-link" aria-label="Users management">
+          <i class="bx bx-user" aria-hidden="true"></i>
+          <span>Users</span>
+        </a>
+        <a href="#" class="nav-link" aria-label="Analytics and reports">
+          <i class="bx bx-bar-chart" aria-hidden="true"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-link" aria-label="Settings">
+          <i class="bx bx-cog" aria-hidden="true"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="logout">
+        <a href="#" id="logout-btn" class="nav-link" aria-label="Log out">
+          <i class="bx bx-log-out" aria-hidden="true"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Welcome Banner -->
+      <section class="welcome-banner" role="banner" aria-label="Welcome banner">
+        <div class="banner-content">
+          <img src="fobar.jpeg" alt="fobar.jpeg" class="banner-image" />
+          <div class="banner-text">
+            <h2>Selamat Datang ke TWELVSCENCE</h2>
+            <p>Portal Manajemen Kelas 12 IPA Negeri 1 JEMAJA</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Header -->
+      <header class="header" role="banner">
+        <div class="header-title">
+          <h1>Dashboard</h1>
+          <p>Welcome back, Admin!</p>
+        </div>
+        <div class="header-actions" role="toolbar" aria-label="Header actions">
+          <button class="notification-btn" aria-label="Notifications" tabindex="0">
+            <i class="bx bx-bell" aria-hidden="true"></i>
+          </button>
+          <div class="user-profile" role="button" aria-label="User menu" tabindex="0">
+            <img src="ADMIN.jpeg" alt="Foto admin TWELVSCENCE" />
+            <span>Admin</span>
+            <i class="bx bx-chevron-down" aria-hidden="true"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Statistics Overview -->
+      <section class="stats-grid" aria-label="Key statistics">
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="bx bxs-user" aria-hidden="true"></i>
+          </div>
+          <div class="stat-info">
+            <h3>7</h3>
+            <p>SISWA LAKI"</p>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="bx bxs-dollar-circle" aria-hidden="true"></i>
+          </div>
+          <div class="stat-info">
+            <h3>IPA</h3>
+            <p>JURUSAN</p>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="bx bxs-package" aria-hidden="true"></i>
+          </div>
+          <div class="stat-info">
+            <h3>BUK INDAH RAHMAWATI LIUS S.PD</h3>
+            <p>GURU PEMBIMBING</p>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="bx bxs-line-chart" aria-hidden="true"></i>
+          </div>
+          <div class="stat-info">
+            <h3>28</h3>
+            <p>TOTAL SISWA</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Analytics Chart Section -->
+      <section class="chart-container" aria-label="Analytics overview">
+        <h3><i class="bx bx-line-chart" aria-hidden="true"></i>Analytics Overview</h3>
+        <div class="chart-placeholder" role="img" aria-label="Analytics chart placeholder">
+          <i class="bx bx-chart" aria-hidden="true"></i>
+          <p>Interactive chart will be implemented here</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Authentication check on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!localStorage.getItem('loggedIn')) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Logout functionality
+      const logoutBtn = document.getElementById('logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          localStorage.removeItem('loggedIn');
+          window.location.href = 'login.html';
+        });
+      }
+
+      // Header action enhancements
+      const notificationBtn = document.querySelector('.notification-btn');
+      const userProfile = document.querySelector('.user-profile');
+      
+      if (notificationBtn) {
+        notificationBtn.addEventListener('click', () => {
+          // Placeholder for notifications
+          alert('Notifications feature coming soon!');
+        });
+      }
+      
+      if (userProfile) {
+        userProfile.addEventListener('click', () => {
+          // Placeholder for user menu
+          alert('User menu coming soon!');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

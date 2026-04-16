@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TWELVSCENCE Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <style>
+      .landing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+      .landing h1 { font-size: 48px; margin-bottom: 10px; }
+      .landing p { font-size: 20px; margin-bottom: 30px; opacity: 0.9; }
+      .btn-large { 
+        padding: 15px 40px; 
+        font-size: 18px; 
+        background: rgba(255,255,255,0.2); 
+        border: 2px solid rgba(255,255,255,0.3);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+      .btn-large:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+      #countdown { font-size: 24px; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="landing" id="landing">
+      <h1><i class="bx bxs-buildings"></i> TWELVSCENCE</h1>
+      <p>Professional Dashboard System</p>
+      <div>
+        <button class="btn-large" onclick="goToDashboard()">Go to Dashboard</button>
+        <div id="countdown"></div>
+      </div>
+    </div>
+
+    <script>
+      // Auto-redirect logic
+      if (localStorage.getItem('loggedIn')) {
+        window.location.href = 'dashboard.html';
+      } else {
+        // Countdown to login if not logged in
+        let time = 5;
+        const countdownEl = document.getElementById('countdown');
+        const timer = setInterval(() => {
+          countdownEl.textContent = `Redirecting to login in ${time}s...`;
+          time--;
+          if (time < 0) {
+            clearInterval(timer);
+            window.location.href = 'login.html';
+          }
+        }, 1000);
+      }
+
+      function goToDashboard() {
+        if (localStorage.getItem('loggedIn')) {
+          window.location.href = 'dashboard.html';
+        } else {
+          window.location.href = 'login.html';
+        }
+      }
+    </script>
+  </body>
+</html>
+
